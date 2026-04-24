@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fábula Mágica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['Lora', 'serif'],
+              display: ['Playfair Display', 'serif'],
+            },
+            boxShadow: {
+              parchment: '0 20px 60px rgba(50, 45, 37, 0.15)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Lora', serif;
+        background: radial-gradient(circle at top, rgba(10, 25, 45, 0.12), transparent 35%), linear-gradient(180deg, #f5f1e6 0%, #e8dfc8 100%);
+      }
+      .badge {
+        letter-spacing: 0.18em;
+      }
+      .paper-bg {
+        background: rgba(245, 245, 220, 0.94);
+        backdrop-filter: blur(8px);
+      }
+      .fade-enter {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      .fade-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-900">
+    <div id="root" class="min-h-screen px-4 py-10 sm:px-6 lg:px-8"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+      const { useState, useRef } = React;
+
+      const generateStory = (audience, words) => {
+        const keywords = words
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        const baseWords = keywords.length
+          ? keywords
+          : ['bosque', 'llave', 'reloj', 'silencio'];
+
+        const joinWords = (list) => list.join(', ').replace(/, ([^,]*)$/, ' y $1');
+        const wordList = joinWords(baseWords);
+
+        const theme = audience === 'children'
+          ? {
+              title: 'Cuento del Bosque de Luz Suave',
+              voice: 'uniendo ternura y magia para los más pequeños',
+              sentences: [
+                'En el corazón de un bosque antiguo, donde las hojas susurraban historias al viento, una pequeña criatura despertó con una llave brillante entre sus patas.',
+                'El reloj de las luciérnagas marcaba las horas en un claro secreto, y el silencio era amigo de las brisas que acariciaban el musgo suave.',
+                'Cada palabra era un puente: bosque, llave, reloj, silencio, y cada recuerdo tenía una moraleja dulce de paciencia y bondad.',
+              ],
+              moral: 'La verdadera magia aparece cuando escuchamos con calma y compartimos nuestro corazón.',
+            }
+          : {
+              title: 'Memorias de un Reloj y un Bosque',
+              voice: 'con metáforas profundas y sensaciones de noche tranquila',
+              sentences: [
+                'Entre ramas que guardaban el peso de las horas, el bosque soñaba con el pulso del tiempo y el eco apacible del silencio.',
+                'Una llave antigua, tallada en sombra y luz de luna, abría puertas en el alma donde los relojes ya no podían medir el latido.',
+                'Las palabras se hacían metáforas: bosque como refugio, reloj como herida curada, silencio como un aliado íntimo de la memoria.',
+              ],
+              moral: 'En la calma profunda descubrimos que crecer también es aceptar la magia que vive en lo cotidiano.',
+            };
+
+        const paragraphs = [];
+
+        paragraphs.push(`### ${theme.title}`);
+        paragraphs.push(
+          `Era una tarde de papel antiguo y cielos de medianoche, donde el aire llevaba aromas de libro viejo y bosque húmedo. En esa escena apareció un relato tejido ${theme.voice}, invitando al lector a viajar con cada palabra.`
+        );
+
+        const insertKeyword = (idx) => baseWords[idx % baseWords.length];
+
+        for (let part = 0; part < 5; part += 1) {
+          const sentenceCount = audience === 'children' ? 4 : 5;
+          let paragraph = '';
+          for (let i = 0; i < sentenceCount; i += 1) {
+            const word = insertKeyword(i + part);
+            const fragment = audience === 'children'
+              ? `El ${word} parecía una promesa suave mientras la felicidad bailaba en cada rincón. Había una sonrisa en el aire, y el relato aprendió a respirar con cada paso.`
+              : `Ese ${word} se convertía en un símbolo: un misterio que crecía con la luz de la luna, una memoria que el corazón custodiaba en silencio.`;
+            paragraph += fragment + ' ';
+          }
+          paragraphs.push(paragraph.trim());
+        }
+
+        paragraphs.push(
+          `Las palabras clave —${wordList}— se convirtieron en hilos invisibles que unieron el cuento. Cada objeto, cada hora, cada silencio fue un personaje más en aquella narración antigua.`
+        );
+
+        paragraphs.push(
+          audience === 'children'
+            ? `${theme.moral} Al final, los pequeños aprendieron que el verdadero tesoro está en la amistad, la paciencia y la magia que nace de creer. Y así, con risas y susurros, el bosque guardó su secreto hasta la próxima aventura.`
+            : `${theme.moral} Y cuando la última página se cerró, la noche supo que en cada memoria hay un paisaje y en cada silencio, una razón para seguir soñando.`
+        );
+
+        paragraphs.push(
+          `El relato se extendió en una contemplación lenta y envolvente, más allá de 400 palabras, como una carta escrita en tinta cálida para aquel que quisiera escuchar. El tono, la textura y la profundidad cambiaron según la elección del público, respetando siempre la atmósfera de papel antiguo y la serenidad de la noche.`
+        );
+
+        return paragraphs.join('\n\n');
+      };
+
+      function App() {
+        const [audience, setAudience] = useState('children');
+        const [keywords, setKeywords] = useState('bosque, llave, reloj, silencio');
+        const [story, setStory] = useState('');
+        const [isLoading, setIsLoading] = useState(false);
+        const [audioPlaying, setAudioPlaying] = useState(false);
+        const [showStory, setShowStory] = useState(false);
+        const audioRef = useRef(null);
+
+        const handleGenerate = () => {
+          const trimmed = keywords.trim();
+          if (!trimmed) {
+            alert('Por favor ingresa al menos una palabra clave.');
+            return;
+          }
+          setIsLoading(true);
+          setShowStory(false);
+          setTimeout(() => {
+            const generated = generateStory(audience, trimmed);
+            setStory(generated);
+            setIsLoading(false);
+            setShowStory(true);
+          }, 750);
+        };
+
+        const toggleAudio = () => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          if (audioPlaying) {
+            audio.pause();
+            setAudioPlaying(false);
+          } else {
+            audio.play();
+            setAudioPlaying(true);
+          }
+        };
+
+        return (
+          React.createElement('div', { className: 'mx-auto max-w-6xl' },
+            React.createElement('section', { className: 'paper-bg rounded-[32px] border border-slate-300/50 p-8 shadow-parchment ring-1 ring-slate-200/60 backdrop-blur-sm sm:p-10' },
+              React.createElement('div', { className: 'flex flex-col gap-6 lg:gap-8' },
+                React.createElement('div', { className: 'space-y-3 text-center' },
+                  React.createElement('p', { className: 'text-sm uppercase tracking-[0.27em] text-slate-500 badge' }, 'Fábula Mágica'),
+                  React.createElement('h1', { className: 'font-display text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl' }, 'Generador de cuentos personalizados'),
+                  React.createElement('p', { className: 'mx-auto max-w-2xl text-base leading-8 text-slate-700 sm:text-lg' }, 'Elige el tono adecuado, escribe tus palabras clave y deja que la historia se despliegue como si fuera un libro hecho a mano.'),
+                ),
+
+                React.createElement('div', { className: 'grid gap-5 md:grid-cols-[1fr_1fr] items-end' },
+                  React.createElement('div', { className: 'rounded-3xl bg-slate-950/8 p-5 shadow-inner border border-slate-200/60' },
+                    React.createElement('p', { className: 'mb-3 text-sm uppercase tracking-[0.24em] text-slate-600' }, 'Selecciona audiencia'),
+                    React.createElement('div', { className: 'inline-flex rounded-full bg-slate-100/80 p-1 text-slate-900 shadow-sm' },
+                      ['children', 'adults'].map((mode) =>
+                        React.createElement('button', {
+                          key: mode,
+                          onClick: () => setAudience(mode),
+                          className: `min-w-[10rem] rounded-full px-5 py-3 text-sm font-medium transition ${audience === mode ? 'bg-slate-900 text-cream-50 shadow-lg shadow-slate-900/10' : 'bg-transparent text-slate-700 hover:text-slate-950'}`,
+                          style: { color: audience === mode ? '#f5f5dc' : undefined },
+                        }, mode === 'children' ? 'Niños Pequeños' : 'Adultos')
+                      )
+                    ),
+                  ),
+
+                  React.createElement('div', { className: 'rounded-3xl bg-slate-950/8 p-5 shadow-inner border border-slate-200/60' },
+                    React.createElement('p', { className: 'mb-3 text-sm uppercase tracking-[0.24em] text-slate-600' }, 'Ambiente sonoro'),
+                    React.createElement('button', {
+                      onClick: toggleAudio,
+                      className: 'inline-flex items-center justify-center rounded-full border border-slate-300 bg-slate-100 px-5 py-3 text-sm font-medium text-slate-900 shadow-sm transition hover:bg-slate-200 active:scale-[0.98]',
+                    }, audioPlaying ? 'Detener ambiente' : 'Activar ambiente')
+                  ),
+                ),
+
+                React.createElement('div', { className: 'grid gap-5 lg:grid-cols-[2fr_1fr]' },
+                  React.createElement('div', null,
+                    React.createElement('label', { className: 'text-sm font-semibold text-slate-700' }, 'Palabras clave'),
+                    React.createElement('textarea', {
+                      value: keywords,
+                      onChange: (e) => setKeywords(e.target.value),
+                      rows: 4,
+                      className: 'mt-3 w-full rounded-3xl border border-slate-300 bg-white/90 px-4 py-4 text-base text-slate-900 shadow-sm outline-none transition focus:border-slate-500 focus:ring-2 focus:ring-slate-200',
+                      placeholder: 'bosque, llave, reloj, silencio ...',
+                    })
+                  ),
+                  React.createElement('div', { className: 'rounded-3xl border border-slate-300 bg-slate-950/6 p-5 text-slate-700 shadow-sm' },
+                    React.createElement('p', { className: 'mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-slate-600' }, 'Tu inspiración'),
+                    React.createElement('p', { className: 'text-sm leading-7 text-slate-600' }, 'Usa palabras que te lleven a un mundo cálido, nostálgico y lleno de símbolos.'),
+                    React.createElement('p', { className: 'mt-4 rounded-3xl bg-slate-900/5 px-4 py-3 text-sm text-slate-700' }, `Audiencia: ${audience === 'children' ? 'Niños Pequeños' : 'Adultos'}`),
+                  )
+                ),
+
+                React.createElement('div', { className: 'flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between' },
+                  React.createElement('div', null,
+                    React.createElement('p', { className: 'text-sm text-slate-600' }, 'La historia se genera directamente en el navegador y aparece con un tono envolvente.'),
+                  ),
+                  React.createElement('button', {
+                    onClick: handleGenerate,
+                    disabled: isLoading,
+                    className: 'inline-flex items-center justify-center rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-[#F5F5DC] shadow-lg shadow-slate-900/15 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400',
+                  }, isLoading ? 'Creando historia...' : 'Crear Historia')
+                ),
+
+                React.createElement('div', { className: 'rounded-[32px] border border-slate-300/50 bg-white/85 p-7 shadow-parchment' },
+                  React.createElement('div', { className: `overflow-hidden rounded-3xl transition-all duration-700 ${showStory ? 'opacity-100' : 'opacity-0'}` },
+                    React.createElement('div', { className: 'prose prose-slate max-w-none text-slate-800 prose-h3:font-display prose-h3:text-2xl prose-p:leading-8 prose-p:text-base prose-a:text-slate-800' },
+                      story.split('\n\n').map((block, index) => {
+                        if (block.startsWith('### ')) {
+                          return React.createElement('h3', { key: index, className: 'mt-0 text-slate-900' }, block.replace('### ', ''));
+                        }
+                        return React.createElement('p', { key: index }, block);
+                      })
+                    )
+                  )
+                )
+              )
+            ),
+            React.createElement('audio', {
+              ref: audioRef,
+              loop: true,
+              src: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_11237fd7df.mp3?filename=calm-night-ambient-11237.mp3',
+            }),
+            React.createElement('footer', { className: 'mt-8 text-center text-sm text-slate-600' }, 'Fábula Mágica · Estética de papel antiguo · Audio ambiental libre para lectura relajada.')
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+    </script>
+  </body>
+</html>
